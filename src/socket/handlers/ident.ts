@@ -1,5 +1,5 @@
 import router, { Handler } from "../router";
-import state from "../../app-state";
+import state, { BoatType } from "../../app-state";
 import { db } from "../../lib/db";
 import { LogsManager } from "../../logs-manager";
 import { AlarmsManager } from "../../alarms-manager";
@@ -98,8 +98,18 @@ const handler: Handler = async (ws, msg) => {
 
     const id = (ws as any).__socketId;
     state.boat = ws;
+
+    let boatType: BoatType | undefined;
+    if(msg.boat_type === "unmanned") {
+      boatType = BoatType.UNMANNED;
+    }
+    else if(msg.boat_type === "manned") {
+      boatType = BoatType.MANNED;
+    }
+
     state.currentSession = {
       startTime: new Date(),
+      boatType: boatType 
     };
     state.logsManager = new LogsManager();
     state.alarmsManager = new AlarmsManager();
