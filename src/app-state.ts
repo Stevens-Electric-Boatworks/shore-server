@@ -9,9 +9,15 @@ export type DataReading = {
   value: any;
 };
 
+export enum BoatType{
+  MANNED = "manned",
+  UNMANNED = "unmanned",
+}
+
 export type Session = {
   startTime: Date;
   endTime?: Date;
+  boatType?: BoatType;
 };
 
 class AppState {
@@ -36,6 +42,7 @@ class AppState {
 
   broadcast(payload: any) {
     const str = JSON.stringify(payload);
+
     for (const [, ws] of this.clients) {
       if (ws.readyState === WebSocket.OPEN) ws.send(str);
     }
